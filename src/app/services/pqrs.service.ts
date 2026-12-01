@@ -42,6 +42,16 @@ export class PqrsService {
     return this.http.get<Pqrs[]>(`${this.apiUrl}/pqrs/mias`);
   }
 
+  // Lista las PQRS radicadas sin sesión cuyo correo coincide con la cuenta (candidatas a reclamar).
+  reclamables(): Observable<Pqrs[]> {
+    return this.http.get<Pqrs[]>(`${this.apiUrl}/pqrs/reclamables`);
+  }
+
+  // Vincula a la cuenta las PQRS reclamables; devuelve cuántas se agregaron.
+  reclamar(): Observable<{ reclamadas: number }> {
+    return this.http.post<{ reclamadas: number }>(`${this.apiUrl}/pqrs/reclamar`, {});
+  }
+
   // Agrega una respuesta de la JAC a una PQRS (permite varias por PQRS).
   responder(id: number, respuesta: string): Observable<Pqrs> {
     return this.http.put<Pqrs>(`${this.apiUrl}/pqrs/${id}/responder`, { respuesta });

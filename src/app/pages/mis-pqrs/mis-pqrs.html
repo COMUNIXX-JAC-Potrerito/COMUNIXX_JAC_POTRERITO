@@ -6,6 +6,28 @@
     </div>
     <p class="intro">Las PQRS que tú radicaste. Toca una para abrirla.</p>
 
+    @if (reclamables().length > 0) {
+      <div class="reclamo">
+        <p class="reclamo-txt">
+          Encontramos <strong>{{ reclamables().length }}</strong>
+          {{ reclamables().length === 1 ? 'PQRS radicada' : 'PQRS radicadas' }}
+          sin iniciar sesión con tu correo. ¿Son tuyas? Agrégalas para verlas aquí.
+        </p>
+        <ul class="reclamo-lista">
+          @for (p of reclamables(); track p.id) {
+            <li>
+              <span class="tipo">{{ p.tipo | tipoPqrs }}</span>
+              <span class="r-asunto">{{ p.asunto }}</span>
+              <span class="cod">{{ p.codigo_seguimiento }}</span>
+            </li>
+          }
+        </ul>
+        <button (click)="reclamar()" [disabled]="reclamando()">
+          {{ reclamando() ? 'Agregando…' : 'Agregar a mi cuenta' }}
+        </button>
+      </div>
+    }
+
     <input
       class="buscador"
       [ngModel]="busqueda()"

@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { authGuard } from './guards/auth.guard';
+import { sesionGuard } from './guards/sesion.guard';
 
 export const routes: Routes = [
   // Área pública (comunidad)
@@ -15,6 +16,11 @@ export const routes: Routes = [
       { path: 'encuestas', loadComponent: () => import('./pages/encuestas/encuestas').then((m) => m.Encuestas) },
       { path: 'registro', loadComponent: () => import('./pages/registro/registro').then((m) => m.Registro) },
       { path: 'ayuda', loadComponent: () => import('./pages/ayuda-publico/ayuda-publico').then((m) => m.AyudaPublico) },
+      {
+        path: 'mis-pqrs',
+        canActivate: [sesionGuard],
+        loadComponent: () => import('./pages/mis-pqrs/mis-pqrs').then((m) => m.MisPqrs),
+      },
     ],
   },
 

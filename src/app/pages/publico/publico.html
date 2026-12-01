@@ -25,6 +25,8 @@
       } @else {
         @if (esDignatario()) {
           <a class="acceso" routerLink="/dashboard" (click)="cerrarMenu()">Panel JAC</a>
+        } @else {
+          <a routerLink="/mis-pqrs" routerLinkActive="active" (click)="cerrarMenu()">Mis PQRS</a>
         }
         <a class="acceso" (click)="salir()">Cerrar sesión</a>
       }
