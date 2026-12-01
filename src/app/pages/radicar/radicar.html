@@ -10,7 +10,18 @@
           {{ copiado() ? '¡Copiado!' : 'Copiar código' }}
         </button>
       </div>
-      <p class="nota">Con él podrás hacer seguimiento en cualquier momento, incluso si la enviaste de forma anónima.</p>
+
+      @if (!logueado()) {
+        <div class="recordatorio">
+          <strong>Importante:</strong> guarda este código. Como no iniciaste sesión, es la
+          <strong>única forma</strong> de hacerle seguimiento a tu PQRS. Anótalo o cópialo antes de
+          salir; no volverá a mostrarse.
+        </div>
+      } @else {
+        <p class="nota">También la encontrarás en <strong>Mis PQRS</strong> desde tu cuenta.</p>
+      }
+
+      <p class="nota">Con él podrás hacer seguimiento en "Consultar estado" en cualquier momento, incluso si la enviaste de forma anónima.</p>
       <button (click)="nuevaPqrs()">Radicar otra PQRS</button>
     </div>
   } @else {
