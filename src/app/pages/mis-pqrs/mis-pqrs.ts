@@ -20,6 +20,10 @@ export class MisPqrs implements OnInit {
   busqueda = signal('');
   seleccionada = signal<Pqrs | null>(null);
 
+  // PQRS radicadas sin sesión con el correo de la cuenta, que el usuario puede reclamar.
+  reclamables = signal<Pqrs[]>([]);
+  reclamando = signal(false);
+
   // Abre una PQRS en vista de detalle.
   abrir(p: Pqrs) {
     this.seleccionada.set(p);
@@ -42,9 +46,10 @@ export class MisPqrs implements OnInit {
     );
   });
 
-  // Al abrir, carga las PQRS del usuario.
+  // Al abrir, carga las PQRS del usuario y busca posibles reclamables.
   ngOnInit() {
     this.cargar();
+    this.cargarReclamables();
   }
 
   // Trae las PQRS que radicó el propio usuario.
@@ -59,6 +64,31 @@ export class MisPqrs implements OnInit {
       error: (e) => {
         this.error.set(e?.error?.detail ?? 'No se pudieron cargar tus PQRS');
         this.cargando.set(false);
+      },
+    });
+  }
+
+  // Busca PQRS radicadas sin sesión con el correo de la cuenta (es una ayuda: si falla, se ignora).
+  cargarReclamables() {
+    this.pqrsService.reclamables().subscribe({
+      next: (d) => this.reclamables.set(d),
+      error: () => this.reclamables.set([]),
+    });
+  }
+
+  // Vincula a la cuenta las PQRS reclamables y refresca la lista de "Mis PQRS".
+  reclamar() {
+    this.reclamando.set(true);
+    this.error.set(null);
+    this.pqrsService.reclamar().subscribe({
+      next: () => {
+        this.reclamando.set(false);
+        this.reclamables.set([]);
+        this.cargar();
+      },
+      error: (e) => {
+        this.reclamando.set(false);
+        this.error.set(e?.error?.detail ?? 'No se pudieron agregar las PQRS');
       },
     });
   }
