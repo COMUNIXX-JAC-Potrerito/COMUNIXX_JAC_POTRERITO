@@ -14,6 +14,7 @@ export const routes: Routes = [
       { path: 'publicaciones', loadComponent: () => import('./pages/publicaciones/publicaciones').then((m) => m.Publicaciones) },
       { path: 'encuestas', loadComponent: () => import('./pages/encuestas/encuestas').then((m) => m.Encuestas) },
       { path: 'registro', loadComponent: () => import('./pages/registro/registro').then((m) => m.Registro) },
+      { path: 'ayuda', loadComponent: () => import('./pages/ayuda-publico/ayuda-publico').then((m) => m.AyudaPublico) },
     ],
   },
 
@@ -47,6 +48,7 @@ export const routes: Routes = [
       { path: 'comunicaciones', loadComponent: () => import('./pages/comunicaciones/comunicaciones').then((m) => m.Comunicaciones) },
       { path: 'encuestas', loadComponent: () => import('./pages/admin-encuestas/admin-encuestas').then((m) => m.AdminEncuestas) },
       { path: 'reportes', loadComponent: () => import('./pages/reportes/reportes').then((m) => m.Reportes) },
+      { path: 'ayuda', loadComponent: () => import('./pages/ayuda-jac/ayuda-jac').then((m) => m.AyudaJac) },
     ],
   },
 
