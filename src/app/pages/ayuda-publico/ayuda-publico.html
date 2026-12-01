@@ -1,0 +1,79 @@
+<div class="page-intro">
+  <h2>Ayuda</h2>
+  <p>Guía rápida para usar COMUNIX: radicar y seguir tus PQRS, consultar publicaciones y participar en la comunidad.</p>
+</div>
+
+<article class="guia">
+  <section class="bloque">
+    <h3>¿Qué es COMUNIX?</h3>
+    <p>
+      Es la plataforma de la Junta de Acción Comunal de la Vereda Potrerito. Se usa desde el
+      navegador, sin instalar nada, en celular o computador. Puedes radicar peticiones, quejas,
+      reclamos y sugerencias (PQRS), seguir su estado, ver las publicaciones de la JAC y responder
+      encuestas.
+    </p>
+  </section>
+
+  <section class="bloque">
+    <h3>Radicar una PQRS</h3>
+    <ol>
+      <li>Entra a <a routerLink="/radicar">Radicar PQRS</a>.</li>
+      <li>Elige el tipo (Petición, Queja, Reclamo o Sugerencia) y escribe el asunto y la descripción.</li>
+      <li>
+        Si quieres ocultar tu identidad, marca <strong>Anónima</strong>. Si no, indica tu nombre y un
+        correo o teléfono para poder responderte.
+      </li>
+      <li>Opcional: adjunta un archivo (hasta 10 MB).</li>
+      <li>Envía. El sistema te muestra un <strong>código de seguimiento</strong> de 10 caracteres: guárdalo.</li>
+    </ol>
+  </section>
+
+  <section class="bloque">
+    <h3>Consultar el estado</h3>
+    <p>
+      Entra a <a routerLink="/consultar">Consultar estado</a> y escribe tu código de seguimiento.
+      Verás el estado (Nueva, En proceso, En espera o Finalizada), el comité asignado, las respuestas
+      y las fechas.
+    </p>
+  </section>
+
+  <section class="bloque">
+    <h3>Crear una cuenta y "Mis PQRS"</h3>
+    <p>
+      Registrarte es opcional. Con una cuenta, al radicar se autocompletan tus datos y puedes ver
+      todas tus solicitudes juntas en "Mis PQRS". Crea la tuya en
+      <a routerLink="/registro">Registrarse</a>.
+    </p>
+  </section>
+
+  <section class="bloque">
+    <h3>Publicaciones y encuestas</h3>
+    <p>
+      En <a routerLink="/publicaciones">Publicaciones</a> te enteras de las decisiones y actividades
+      de la JAC (puedes ampliar las imágenes). En <a routerLink="/encuestas">Encuestas</a> participas
+      en las consultas de la comunidad; cada encuesta se responde una sola vez.
+    </p>
+  </section>
+
+  <section class="bloque">
+    <h3>Si olvidas tu contraseña</h3>
+    <p>
+      En <a routerLink="/login">Iniciar sesión</a> usa "¿Olvidaste tu contraseña?". Recibirás un
+      enlace por correo para restablecerla; vence en una hora y sirve una sola vez.
+    </p>
+  </section>
+
+  <section class="bloque">
+    <h3>Seguridad y privacidad</h3>
+    <ul>
+      <li>Si radicas de forma anónima, tus datos de contacto no se muestran.</li>
+      <li>Las contraseñas se guardan cifradas; el sistema nunca te las pedirá por otro medio.</li>
+      <li>Cierra sesión en equipos compartidos.</li>
+    </ul>
+  </section>
+
+  <section class="bloque">
+    <h3>Preguntas frecuentes</h3>
+    <app-faq-acordeon [faqs]="faqs" />
+  </section>
+</article>

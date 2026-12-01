@@ -1,0 +1,87 @@
+<div class="page-intro">
+  <h2>Ayuda</h2>
+  <p>Guía para gestionar la JAC desde el panel: PQRS, publicaciones, encuestas, comunicaciones y reportes.</p>
+</div>
+
+<article class="guia">
+  <section class="bloque">
+    <h3>El panel</h3>
+    <p>
+      En el menú lateral tienes las secciones agrupadas: <strong>PQRS</strong> (gestión de
+      solicitudes), <strong>Comunidad</strong> (publicaciones, comunicaciones y encuestas) y
+      <strong>Administración</strong> (estadísticas y usuarios). <strong>Mensajes</strong> es el chat
+      interno entre dignatarios.
+    </p>
+  </section>
+
+  <section class="bloque">
+    <h3>Gestionar una PQRS</h3>
+    <ol>
+      <li>Abre <a routerLink="entrantes">Entrantes</a> (sin asignar) o <a routerLink="asignadas">Mis asignadas</a>.</li>
+      <li>Abre la PQRS para ver su detalle.</li>
+      <li>Asigna el <strong>comité</strong> correspondiente, si aún no lo tiene.</li>
+      <li>
+        Escribe una respuesta: la PQRS pasa a <strong>En proceso</strong>. Tienes 5 minutos para
+        corregir tu respuesta.
+      </li>
+      <li>Cambia el estado a <strong>En espera</strong> o <strong>Finalizada</strong> cuando corresponda.</li>
+    </ol>
+    <p>El <a routerLink="historial">Historial</a> reúne las PQRS ya cerradas.</p>
+  </section>
+
+  <section class="bloque">
+    <h3>PQRS anónimas y comité asignado</h3>
+    <ul>
+      <li>En una PQRS anónima no ves el nombre ni el contacto; igual la gestionas y respondes.</li>
+      <li>Una vez asignado el comité, solo un superadministrador puede cambiarlo.</li>
+    </ul>
+  </section>
+
+  <section class="bloque">
+    <h3>Comunidad: publicaciones, comunicaciones y encuestas</h3>
+    <ul>
+      <li>
+        <a routerLink="publicaciones">Publicaciones</a>: divulga decisiones, actividades y contenidos
+        a la comunidad.
+      </li>
+      <li>
+        <a routerLink="comunicaciones">Comunicaciones</a>: bitácora de oficios con entidades externas
+        y envío de boletines por correo a los usuarios.
+      </li>
+      <li>
+        <a routerLink="encuestas">Encuestas</a>: créalas para consultar a la comunidad. Al publicar
+        una encuesta, el sistema avisa a la comunidad.
+      </li>
+    </ul>
+  </section>
+
+  <section class="bloque">
+    <h3>Reportes y usuarios</h3>
+    <ul>
+      <li>
+        <a routerLink="reportes">Estadísticas</a>: totales por estado, publicaciones, mensajes y la
+        carga de trabajo por comité.
+      </li>
+      <li>
+        <strong>Usuarios</strong> (solo superadministrador): administra las cuentas, los roles y las
+        comisiones.
+      </li>
+    </ul>
+  </section>
+
+  <section class="bloque">
+    <h3>Avisos por correo</h3>
+    <p>El sistema envía avisos automáticos:</p>
+    <ul>
+      <li>A la comisión, cuando se le asigna o actualiza una PQRS.</li>
+      <li>Al ciudadano (si dejó correo), cuando su PQRS se responde, cambia de estado o se cierra.</li>
+      <li>Avisos de plazo legal: 5 días hábiles antes de vencer y el día del vencimiento.</li>
+      <li>A la comunidad, al publicar una nueva encuesta o una nueva publicación.</li>
+    </ul>
+  </section>
+
+  <section class="bloque">
+    <h3>Preguntas frecuentes</h3>
+    <app-faq-acordeon [faqs]="faqs" />
+  </section>
+</article>
